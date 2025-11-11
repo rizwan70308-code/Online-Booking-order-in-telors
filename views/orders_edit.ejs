@@ -1,0 +1,15 @@
+<% include('layout') %>
+
+
+<h2>Edit Order</h2>
+<form action="/orders/<%= order.id %>?_method=PUT" method="POST">
+<div class="form-row">
+<label>Customer name</label>
+<input type="text" name="customerName" value="<%= order.customerName %>" required>
+</div>
+<div class="form-row">
+<label>Phone</label>
+<input type="text" name="phone" value="<%= order.phone %>">
+</div>
+<div class="form-row">
+<label>Fabric / Dress Type</la

@@ -1,0 +1,37 @@
+<%- include('layout') %>
+
+<h2>All Orders</h2>
+
+<% if (orders.length === 0) { %>
+  <p>No orders yet. <a href="/orders/new">Create one</a>.</p>
+<% } else { %>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Customer</th>
+        <th>Phone</th>
+        <th>Date</th>
+        <th>Fabric</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% orders.forEach(order => { %>
+        <tr>
+          <td><a href="/orders/<%= order.id %>"><%= order.customerName %></a></td>
+          <td><%= order.phone %></td>
+          <td><%= order.date %></td>
+          <td><%= order.fabric %></td>
+          <td>
+            <a href="/orders/<%= order.id %>/edit" class="button">Edit</a>
+            <form action="/orders/<%= order.id %>?_method=DELETE" method="POST" style="display:inline;">
+              <button type="submit" class="button" style="background:var(--danger);">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<footer class="footer">&copy; 2025 KAJAL Telolor</footer>

@@ -1,0 +1,60 @@
+<% include('layout') %>
+
+
+<h2>New Order</h2>
+<form action="/orders" method="POST">
+<div class="form-row">
+<label>Customer name</label>
+<input type="text" name="customerName" required>
+</div>
+<div class="form-row">
+<label>Phone</label>
+<input type="text" name="phone">
+</div>
+<div class="form-row">
+<label>Fabric / Dress Type</label>
+<input type="text" name="fabric">
+</div>
+<div class="form-row">
+<label>Date (order date or delivery)</label>
+<input type="date" name="date">
+</div>
+
+
+<h3>Measurements</h3>
+<div class="form-row">
+<label>Chest</label>
+<input type="text" name="chest">
+</div>
+<div class="form-row">
+<label>Waist</label>
+<input type="text" name="waist">
+</div>
+<div class="form-row">
+<label>Hip</label>
+<input type="text" name="hip">
+</div>
+<div class="form-row">
+<label>Shoulder</label>
+<input type="text" name="shoulder">
+</div>
+<div class="form-row">
+<label>Sleeve</label>
+<input type="text" name="sleeve">
+</div>
+<div class="form-row">
+<label>Length</label>
+<input type="text" name="length">
+</div>
+
+
+<div class="form-row">
+<label>Notes / Special instructions</label>
+<textarea name="notes" rows="3"></textarea>
+</div>
+
+
+<div class="actions">
+<button class="button" type="submit">Save Order</button>
+</div>
+</form>

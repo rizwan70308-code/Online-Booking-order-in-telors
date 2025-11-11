@@ -1,0 +1,28 @@
+<%- include('layout') %>
+
+<h2>Order Details: <%= order.customerName %></h2>
+
+<p><strong>📞 Phone:</strong> <%= order.phone %></p>
+<p><strong>🧵 Fabric / Dress Type:</strong> <%= order.fabric %></p>
+<p><strong>📅 Date:</strong> <%= order.date %></p>
+
+<h3>🧍 Measurements</h3>
+<ul>
+  <li><strong>Chest:</strong> <%= order.measurements.chest %></li>
+  <li><strong>Waist:</strong> <%= order.measurements.waist %></li>
+  <li><strong>Hip:</strong> <%= order.measurements.hip %></li>
+  <li><strong>Shoulder:</strong> <%= order.measurements.shoulder %></li>
+  <li><strong>Sleeve:</strong> <%= order.measurements.sleeve %></li>
+  <li><strong>Length:</strong> <%= order.measurements.length %></li>
+</ul>
+
+<h3>📝 Notes</h3>
+<p><%= order.notes || 'No notes available.' %></p>
+
+<a href="/orders/<%= order.id %>/edit" class="button">✏️ Edit</a>
+<a href="/" class="button">⬅️ Back</a>
+<form action="/orders/<%= order.id %>?_method=DELETE" method="POST" style="display:inline;">
+  <button type="submit" class="button" style="background:var(--danger);">🗑️ Delete</button>
+</form>
+
+<footer class="footer">&copy; 2025 KAJAL Telolor</footer>
